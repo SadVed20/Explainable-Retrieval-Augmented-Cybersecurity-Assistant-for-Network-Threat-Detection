@@ -1,0 +1,17 @@
+# Python and local configuration
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+
+# Keep the directory structure without publishing local records or audit outputs.
+datasets/**/*
+!datasets/**/
+!datasets/**/.gitkeep
+reports/**/*
+!reports/**/
+!reports/**/.gitkeep

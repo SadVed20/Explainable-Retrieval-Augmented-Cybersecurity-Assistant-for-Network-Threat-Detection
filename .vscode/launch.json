@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Verify local NSL-KDD files",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_week1.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
