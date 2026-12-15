@@ -8,10 +8,13 @@ __pycache__/
 .env
 .env.*
 
-# Keep the directory structure without publishing local records or audit outputs.
+# Track only the four NSL-KDD files distributed with the project.
 datasets/**/*
 !datasets/**/
-!datasets/**/.gitkeep
-reports/**/*
-!reports/**/
-!reports/**/.gitkeep
+!datasets/raw/NSL_KDD/KDDTrain+.txt
+!datasets/raw/NSL_KDD/KDDTest+.txt
+!datasets/processed/nsl_kdd_train.csv
+!datasets/processed/nsl_kdd_test.csv
+
+# The audit creates these locally.
+reports/

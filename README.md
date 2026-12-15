@@ -30,23 +30,20 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-If you want to check the installation before adding data, run the [tests](#tests). They use temporary files.
+Run the [tests](#tests) to check your installation. They use temporary files and leave the included datasets unchanged.
 
 ## Input files
 
-Supply two local, comma-separated UTF-8 files. The repository excludes datasets and generated reports. The script never fetches missing data.
+The repository includes the full NSL-KDD training and test partitions. After setup, you can [run the audit](#run-the-audit) directly or open the processed CSV files for analysis.
 
-For the full NSL-KDD split, place one training file and one test file in `datasets/raw/NSL_KDD/`.
+| Split | Raw TXT · 43 fields | Processed CSV · 45 columns | Records |
+|---|---|---|---:|
+| Train | [KDDTrain+.txt](datasets/raw/NSL_KDD/KDDTrain+.txt) | [nsl_kdd_train.csv](datasets/processed/nsl_kdd_train.csv) | 125,973 |
+| Test | [KDDTest+.txt](datasets/raw/NSL_KDD/KDDTest+.txt) | [nsl_kdd_test.csv](datasets/processed/nsl_kdd_test.csv) | 22,544 |
 
-```text
-datasets/
-└── raw/
-    └── NSL_KDD/
-        ├── KDDTrain+.txt
-        └── KDDTest+.txt
-```
+The raw TXT files contain comma-separated records without headers. The processed CSVs include a header and two additional columns, `attack_family` and `binary_label`. The audit reads the TXT files by default and recreates the CSVs locally.
 
-Either file can use `.csv` instead of `.txt`. Both formats follow the same rules.
+For your own inputs, use comma-separated UTF-8 files with a `.txt` or `.csv` extension. The script reads local files only.
 
 - Each record has **43 fields** consisting of 41 connection features, an attack label, and a difficulty score from 0 to 21.
 - Headerless files use the [field order in the schema](src/schema.py).
@@ -76,6 +73,8 @@ python run_week1.py --train "datasets/train.csv" --test "datasets/test.txt"
 ```
 
 An explicit path skips the fixed record counts for that file only. The schema, value, and label checks still apply. Use `python run_week1.py --help` to view the available options.
+
+**Custom runs replace the two tracked CSV files in `datasets/processed/`.** Run `python run_week1.py` with the original TXT files to restore the full split before committing changes.
 
 ### Jupyter notebook
 

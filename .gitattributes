@@ -1,0 +1,3 @@
+# Preserve the exact dataset bytes and checksums across platforms.
+datasets/raw/NSL_KDD/*.txt -text
+datasets/processed/*.csv -text
